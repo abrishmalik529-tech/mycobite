@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MYCOBITE — Nature's Goodness, One Bite at a Time. | Mianwali, Pakistan</title>
+
+    <!-- Google Fonts: Playfair Display, Montserrat, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pine: '#113D1E',
+                        forest: '#244B35',
+                        cream: '#F4F0E5',
+                        alabaster: '#FAF8F2',
+                        gold: '#C9A45C',
+                        sage: '#B7C49A',
+                        earth: '#A87953',
+                        charcoal: '#292B26',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        heading: ['"Montserrat"', 'sans-serif'],
+                        body: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --pine: #113D1E;
+            --forest: #244B35;
+            --cream: #F4F0E5;
+            --alabaster: #FAF8F2;
+            --gold: #C9A45C;
+            --sage: #B7C49A;
+            --earth: #A87953;
+            --charcoal: #292B26;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Playfair Display', Georgia, serif; }
+        .font-nav { font-family: 'Montserrat', sans-serif; }
+        .logo-multiply { mix-blend-mode: multiply; }
+
+        /* Frame styling to preserve crisp object-contain aspect ratios */
+        .media-frame {
+            position: relative;
+            background-color: var(--alabaster);
+            border: 1px solid rgba(201, 164, 92, 0.28);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .card-lift {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 36px -14px rgba(17, 61, 30, 0.14);
+            border-color: rgba(201, 164, 92, 0.65);
+        }
+
+        .drawer-slide {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-section:not(.hidden) { animation: viewFadeIn 0.28s ease; }
+
+        @keyframes badgeBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.26); }
+        }
+        .badge-bounce { animation: badgeBounce 0.35s ease; }
+
+        .dropzone-active {
+            border-color: #113D1E !important;
+            background-color: rgba(183, 196, 154, 0.25) !important;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: #c5cbb9; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--forest); }
+    </style>
+</head>
+<body class="antialiased selection:bg-pine selection:text-cream">
+
+    <!-- Hidden File Inputs -->
+    <input id="global-file-picker" type="file" accept="image/*" multiple class="hidden" onchange="handleBulkFileSelect(event)" />
+    <input id="single-slot-picker" type="file" accept="image/*" class="hidden" onchange="handleSingleSlotSelect(event)" />
+
+    <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
+    <div id="announcement-bar" class="bg-pine text-cream text-[11px] sm:text-xs font-nav py-2.5 px-10 text-center relative border-b border-gold/30">
+        <span>
+            Use Code <strong class="text-gold tracking-wider">MYCO10</strong> for 10% Off &nbsp;&bull;&nbsp;
+            Live on Shopify &nbsp;&bull;&nbsp;
+            Mianwali, Pakistan &nbsp;&bull;&nbsp;
+            <a id="top-shopify-link" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="font-bold text-gold hover:text-white underline underline-offset-2 transition-colors">Shop azqelle12.myshopify.com &rarr;</a>
+        </span>
+        <button onclick="document.getElementById('announcement-bar').classList.add('hidden')" class="absolute right-3 top-1/2 -translate-y-1/2 text-cream/70 hover:text-cream text-lg leading-none px-1" aria-label="Dismiss announcement">&times;</button>
+    </div>
+
+    <!-- ==================== 2. STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-pine/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Real Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 flex-shrink-0 text-left" aria-label="MYCOBITE Home">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center overflow-hidden rounded-xl real-logo-slot bg-white/70 border border-gold/25 p-1"></div>
+                    <div class="leading-none hidden sm:block">
+                        <span class="font-display font-extrabold tracking-[0.12em] text-pine text-xl block">MYCOBITE</span>
+                        <span class="font-nav text-[9px] uppercase tracking-[0.16em] text-earth font-semibold block mt-1">Mianwali, Pakistan</span>
+                    </div>
+                </button>
+
+                <!-- 8-View Desktop Navigation -->
+                <nav class="hidden xl:flex items-center gap-4 font-nav text-[11px] font-semibold text-charcoal/85" aria-label="Main Navigation">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn text-pine border-b-2 border-pine py-1 transition-colors">Home</button>
+                    <button onclick="navigateTo('shop')" data-nav="shop" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Shop</button>
+                    <button onclick="navigateTo('gallery')" data-nav="gallery" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Packaging &amp; Labels</button>
+                    <button onclick="navigateTo('story')" data-nav="story" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Our Story</button>
+                    <button onclick="navigateTo('cultivation')" data-nav="cultivation" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Cultivation</button>
+                    <button onclick="navigateTo('sustainability')" data-nav="sustainability" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Sustainability</button>
+                    <button onclick="navigateTo('recipes')" data-nav="recipes" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Recipes</button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn border-b-2 border-transparent hover:text-pine py-1 transition-colors">Contact</button>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="openSearchModal()" class="p-2.5 rounded-full text-charcoal hover:text-pine hover:bg-pine/5 transition-colors" aria-label="Search">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                    </button>
+
+                    <button onclick="navigateTo('shop'); setShopCategory(wishlist.size ? 'wishlist' : 'all');" class="relative p-2.5 rounded-full text-charcoal hover:text-pine hover:bg-pine/5 transition-colors" aria-label="Wishlist">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+                        <span id="wishlist-badge" class="absolute top-1 right-1 inline-flex items-center justify-center w-4 h-4 rounded-full bg-earth text-white text-[9px] font-bold">0</span>
+                    </button>
+
+                    <button onclick="openCartDrawer()" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-pine/20 text-pine hover:bg-sage/20 transition-colors font-nav text-xs font-semibold" aria-label="Open Cart">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        <span id="cart-badge" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-pine text-gold text-[10px] font-bold">0</span>
+                    </button>
+
+                    <a id="nav-shopify-btn" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 px-4 py-2 rounded-full bg-pine text-cream font-nav text-[11px] font-semibold hover:bg-forest transition-colors">
+                        <span>Shop on Shopify</span><span>&nearr;</span>
+                    </a>
+
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-full text-charcoal hover:text-pine hover:bg-pine/5" aria-label="Toggle Menu">
+                        <svg id="menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg id="menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-cream border-t border-pine/10 px-4 py-4 shadow-lg">
+            <div class="flex flex-col space-y-1 font-nav text-sm font-medium">
+                <button onclick="navigateTo('home'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Home</button>
+                <button onclick="navigateTo('shop'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Shop</button>
+                <button onclick="navigateTo('gallery'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Packaging &amp; Labels</button>
+                <button onclick="navigateTo('story'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Our Story</button>
+                <button onclick="navigateTo('cultivation'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Cultivation</button>
+                <button onclick="navigateTo('sustainability'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Sustainability</button>
+                <button onclick="navigateTo('recipes'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Recipes</button>
+                <button onclick="navigateTo('contact'); toggleMobileMenu()" class="text-left px-4 py-2.5 rounded-xl hover:bg-pine/5">Contact</button>
+                <a id="mob-shopify-link" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="mt-2 px-4 py-3 rounded-xl bg-pine text-cream text-center font-semibold">Shop on Shopify &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== VIEW 1: HOME ==================== -->
+        <div id="view-home" class="view-section">
+            <!-- Hero Section -->
+            <section class="border-b border-pine/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div class="lg:col-span-5 space-y-5">
+                            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/40 shadow-sm font-nav text-[11px] font-semibold uppercase tracking-[0.14em] text-pine">
+                                Nature's Goodness, One Bite at a Time.
+                            </span>
+                            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-pine leading-[1.08] tracking-tight">
+                                Fresh from Nature.<br />
+                                <span class="italic font-semibold text-earth">Made for Better Meals.</span>
+                            </h1>
+                            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed font-light">
+                                Locally cultivated oyster mushrooms and value-added mushroom foods crafted in Mianwali, Pakistan — bringing real flavour, sustainable wheat-straw growing, and batch-tracked official packaging to your kitchen.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button onclick="navigateTo('shop')" class="px-7 py-3.5 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase tracking-wider hover:bg-forest transition-all shadow-md">
+                                    Explore Products
+                                </button>
+                                <a id="hero-shopify-btn" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-white border border-pine/25 text-pine font-nav text-xs font-semibold uppercase tracking-wider hover:bg-sage/25 transition-all inline-flex items-center gap-1.5">
+                                    <span>Buy on Shopify</span><span>&nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Hero: Live Trio Collection Photo + 4-Edition Switcher -->
+                        <div class="lg:col-span-7 space-y-3">
+                            <div id="hero-trio-frame" class="bg-white rounded-3xl p-3 sm:p-4 border border-gold/30 shadow-xl overflow-hidden"></div>
+                            <div id="hero-edition-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust Strip -->
+            <section class="bg-white border-b border-pine/10 py-9">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-alabaster border border-gold/40 text-pine flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-nav text-xs font-bold text-pine uppercase tracking-wider">Locally Cultivated</h3>
+                                <p class="text-xs text-charcoal/70 mt-1">Grown fresh in Mianwali, Pakistan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-alabaster border border-gold/40 text-pine flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-nav text-xs font-bold text-pine uppercase tracking-wider">Wheat Straw Substrate</h3>
+                                <p class="text-xs text-charcoal/70 mt-1">Sustainable agricultural by-product reuse.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-alabaster border border-gold/40 text-pine flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4 0 8 4 8 8 0 6-6 10-8 10s-8-4-8-10c0-4 4-8 8-8z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-nav text-xs font-bold text-pine uppercase tracking-wider">Zero Artificial Additives</h3>
+                                <p class="text-xs text-charcoal/70 mt-1">Honest ingredients printed on every label.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-alabaster border border-gold/40 text-pine flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-nav text-xs font-bold text-pine uppercase tracking-wider">Official Label &amp; Batch</h3>
+                                <p class="text-xs text-charcoal/70 mt-1">Full batch tracking &amp; printed dates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured 4-Product Lineup (Pouch | Label Flip!) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Official Product Lineup</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-pine mt-1">Four Ways to Enjoy Oyster Mushrooms</h2>
+                        <p class="text-xs sm:text-sm text-charcoal/70 mt-1">Flip any card between the <strong>Stand-Up Pouch</strong> and its <strong>Official Label</strong> to inspect exact ingredients, dates &amp; batch codes.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openCompareLabelsModal()" class="px-4 py-2.5 rounded-full bg-white border border-gold/60 text-pine font-nav text-xs font-semibold hover:bg-cream transition-colors">Compare All 4 Labels</button>
+                        <button onclick="navigateTo('shop')" class="px-5 py-2.5 rounded-full bg-pine text-cream font-nav text-xs font-semibold hover:bg-forest transition-colors">View Shop &rarr;</button>
+                    </div>
+                </div>
+                <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </section>
+
+            <!-- Bundles Section -->
+            <section class="bg-white border-y border-pine/10 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Curated Value Sets</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-pine mt-1">Shop Official MycoBite Bundles</h2>
+                    </div>
+                    <div id="bundles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                </div>
+            </section>
+
+            <!-- Packaging & Label Spotlight Teaser -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="bg-pine text-cream rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 border border-gold/30 shadow-lg">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-gold">Packaging &amp; Label Library</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold">Inspect Every Pouch, Label &amp; Trio Edition</h2>
+                        <p class="text-sm text-cream/85 font-light">Zoom into all 4 stand-up pouches, 4 official ingredient labels, and 4 trio collection editions in high resolution.</p>
+                    </div>
+                    <button onclick="navigateTo('gallery')" class="px-7 py-3.5 rounded-full bg-gold text-pine font-nav text-xs font-bold uppercase tracking-wider hover:bg-cream transition-colors whitespace-nowrap">
+                        Open Packaging Gallery &rarr;
+                    </button>
+                </div>
+            </section>
+
+            <!-- Community / Social Section -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Community</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-pine mt-1">Connect with @mycobite_01</h2>
+                </div>
+                <div id="social-community-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 2: SHOP ==================== -->
+        <div id="view-shop" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Shop MycoBite</span>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine mt-1">All Products &amp; Labels</h1>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openCompareLabelsModal()" class="px-5 py-3 rounded-full bg-white border border-gold/60 text-pine font-nav text-xs font-semibold hover:bg-alabaster transition-colors">Compare All 4 Labels Side-by-Side</button>
+                        <a id="shop-shopify-btn" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase tracking-wider hover:bg-forest transition-colors inline-flex items-center gap-1.5">
+                            <span>Shop on Shopify</span><span>&nearr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Filters, Search & Sort -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setShopCategory('all')" data-cat="all" class="shop-cat-pill px-4 py-2 rounded-full text-xs font-nav font-semibold bg-pine text-cream">All (4)</button>
+                        <button onclick="setShopCategory('Fresh')" data-cat="Fresh" class="shop-cat-pill px-4 py-2 rounded-full text-xs font-nav font-semibold bg-white border border-pine/15 text-charcoal">Fresh</button>
+                        <button onclick="setShopCategory('Pantry')" data-cat="Pantry" class="shop-cat-pill px-4 py-2 rounded-full text-xs font-nav font-semibold bg-white border border-pine/15 text-charcoal">Pantry</button>
+                        <button onclick="setShopCategory('wishlist')" data-cat="wishlist" class="shop-cat-pill px-4 py-2 rounded-full text-xs font-nav font-semibold bg-white border border-pine/15 text-earth">Saved / Wishlist</button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="shop-search-input" type="text" oninput="renderShopGrid()" placeholder="Search products, ingredients, batch..." class="w-full sm:w-64 px-4 py-2.5 rounded-full bg-white border border-pine/15 text-xs focus:outline-none focus:ring-2 focus:ring-pine/25" />
+                        <select id="shop-sort-select" onchange="renderShopGrid()" class="px-4 py-2.5 rounded-full bg-white border border-pine/15 text-xs font-nav font-semibold text-pine focus:outline-none">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 3: PACKAGING & LABELS GALLERY ==================== -->
+        <div id="view-gallery" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Official Visual Library</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine">Packaging &amp; Labels Gallery</h1>
+                    <p class="text-sm text-charcoal/75 font-light">Click any stand-up pouch, official label, or trio edition to zoom in full resolution with exact batch specs.</p>
+                </div>
+
+                <!-- Brand Logo Card -->
+                <div class="bg-white rounded-3xl p-6 border border-gold/30 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+                    <div class="w-40 h-40 flex-shrink-0 media-frame p-3 cursor-pointer" onclick="openBrandLogoLightbox()">
+                        <div class="w-full h-full flex items-center justify-center real-logo-slot"></div>
+                    </div>
+                    <div class="space-y-1.5 text-center sm:text-left">
+                        <span class="font-nav text-[11px] font-bold uppercase tracking-widest text-gold">Official Brand Logo</span>
+                        <h2 class="font-display text-2xl font-bold text-pine">MYCOBITE Botanical Emblem</h2>
+                        <p class="text-xs text-charcoal/75 font-light">Filename: <strong class="text-pine">mycobite logo.jpg</strong> (also auto-matches Mushroom Mate Pastry Shop Watercolour Logo.jpg)</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Tabs -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button onclick="setGalleryTab('pouches')" data-gtab="pouches" class="gal-tab-pill px-5 py-2.5 rounded-full text-xs font-nav font-semibold bg-pine text-cream">Stand-Up Pouches (4)</button>
+                    <button onclick="setGalleryTab('labels')" data-gtab="labels" class="gal-tab-pill px-5 py-2.5 rounded-full text-xs font-nav font-semibold bg-white border border-pine/15 text-charcoal">Official Labels (4)</button>
+                    <button onclick="setGalleryTab('trios')" data-gtab="trios" class="gal-tab-pill px-5 py-2.5 rounded-full text-xs font-nav font-semibold bg-white border border-pine/15 text-charcoal">Trio Editions (4)</button>
+                </div>
+
+                <div id="gallery-content-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 4: OUR STORY ==================== -->
+        <div id="view-story" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">About MycoBite</span>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine leading-tight">Locally Grown in Mianwali.<br/>Crafted for Every Table.</h1>
+                        <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed font-light">
+                            MycoBite is a Pakistani mushroom food brand based in Mianwali, dedicated to sustainable oyster mushroom cultivation on wheat straw and creating honest, convenient pantry foods.
+                        </p>
+                        <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed font-light">
+                            Every pack—Fresh Oyster Mushrooms (50 g), Dried Oyster Mushrooms (50 g), Mushroom Pickle (300 g), and Flavoured Mushroom Powder (100 g)—carries clear batch tracking, honest ingredients, and careful handling instructions.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-6">
+                        <div class="bg-white rounded-3xl p-8 sm:p-10 border border-gold/30 shadow-lg flex flex-col items-center text-center gap-4">
+                            <div class="w-44 h-44 flex items-center justify-center real-logo-slot"></div>
+                            <p class="font-display italic text-xl text-pine">"Nature's Goodness, One Bite at a Time."</p>
+                            <p class="font-nav text-xs uppercase tracking-widest text-earth">Mianwali, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-7 border border-pine/10 space-y-2">
+                        <span class="font-nav text-[11px] font-bold uppercase tracking-wider text-gold">Pillar 01</span>
+                        <h3 class="font-display text-2xl font-bold text-pine">Freshness</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 font-light">Locally cultivated harvests packed promptly with clear Packed &amp; Use-by dates.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-pine/10 space-y-2">
+                        <span class="font-nav text-[11px] font-bold uppercase tracking-wider text-gold">Pillar 02</span>
+                        <h3 class="font-display text-2xl font-bold text-pine">Sustainability</h3>
+                        <p class="text-xs sm:text-sm text-charcoal/75 font-light">Upcycling wheat straw agricultural by-products into nutritious everyday food.</p>
+                    </div>
+                    <div class="bg-pine text-cream rounded-3xl p-7 space-y-2">
+                        <span class="font-nav text-[11px] font-bold uppercase tracking-wider text-gold">Pillar 03</span>
+                        <h3 class="font-display text-2xl font-bold">Food Innovation</h3>
+                        <p class="text-xs sm:text-sm text-cream/85 font-light">Transforming mushrooms into versatile dried packs, traditional pickle, and savoury seasoning.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 5: CULTIVATION ==================== -->
+        <div id="view-cultivation" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Our Growing Process</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine">From Wheat Straw to Harvest</h1>
+                    <p class="text-sm sm:text-base text-charcoal/80 font-light">Five monitored stages designed for clean, responsible oyster mushroom cultivation in Mianwali.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                    <div class="bg-white rounded-2xl p-6 border border-gold/25 space-y-3">
+                        <span class="w-9 h-9 rounded-full bg-pine text-gold font-nav text-xs font-bold flex items-center justify-center">01</span>
+                        <h3 class="font-display text-lg font-bold text-pine">Substrate Prep &amp; Pasteurization</h3>
+                        <p class="text-xs text-charcoal/75 leading-relaxed">Clean wheat straw is hydrated and pasteurized to create a safe, fertile substrate.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-gold/25 space-y-3">
+                        <span class="w-9 h-9 rounded-full bg-pine text-gold font-nav text-xs font-bold flex items-center justify-center">02</span>
+                        <h3 class="font-display text-lg font-bold text-pine">Spawning</h3>
+                        <p class="text-xs text-charcoal/75 leading-relaxed">Quality oyster mushroom grain spawn is blended evenly with the prepared straw.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-gold/25 space-y-3">
+                        <span class="w-9 h-9 rounded-full bg-pine text-gold font-nav text-xs font-bold flex items-center justify-center">03</span>
+                        <h3 class="font-display text-lg font-bold text-pine">Incubation</h3>
+                        <p class="text-xs text-charcoal/75 leading-relaxed">Growing bags rest under monitored conditions while mycelium fully colonizes the straw.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-gold/25 space-y-3">
+                        <span class="w-9 h-9 rounded-full bg-pine text-gold font-nav text-xs font-bold flex items-center justify-center">04</span>
+                        <h3 class="font-display text-lg font-bold text-pine">Fruiting</h3>
+                        <p class="text-xs text-charcoal/75 leading-relaxed">Temperature, humidity, ventilation, and light are balanced for healthy oyster clusters.</p>
+                    </div>
+                    <div class="bg-pine text-cream rounded-2xl p-6 space-y-3">
+                        <span class="w-9 h-9 rounded-full bg-gold text-pine font-nav text-xs font-bold flex items-center justify-center">05</span>
+                        <h3 class="font-display text-lg font-bold">Harvest &amp; Processing</h3>
+                        <p class="text-xs text-cream/85 leading-relaxed">Clusters are packed fresh or turned into dried mushrooms, pickle, and flavoured powder.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 6: SUSTAINABILITY ==================== -->
+        <div id="view-sustainability" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Sustainability Loop</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine">Circular Wheat-Straw Food System</h1>
+                    <p class="text-sm sm:text-base text-charcoal/80 font-light">Responsible resource use at every step of the MycoBite production cycle.</p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-gold/30 shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-stretch">
+                        <div class="rounded-2xl bg-alabaster border border-pine/15 p-5 space-y-2 relative">
+                            <span class="font-nav text-[10px] font-bold uppercase tracking-widest text-gold">Step 1 &rarr;</span>
+                            <h3 class="font-display text-lg font-bold text-pine">Wheat Straw Upcycling</h3>
+                            <p class="text-xs text-charcoal/75">Agricultural by-product reused as our clean mushroom growing medium.</p>
+                        </div>
+                        <div class="rounded-2xl bg-alabaster border border-pine/15 p-5 space-y-2">
+                            <span class="font-nav text-[10px] font-bold uppercase tracking-widest text-gold">Step 2 &rarr;</span>
+                            <h3 class="font-display text-lg font-bold text-pine">Oyster Mushroom Harvest</h3>
+                            <p class="text-xs text-charcoal/75">Local indoor harvests with minimal land and water footprint.</p>
+                        </div>
+                        <div class="rounded-2xl bg-alabaster border border-pine/15 p-5 space-y-2">
+                            <span class="font-nav text-[10px] font-bold uppercase tracking-widest text-gold">Step 3 &rarr;</span>
+                            <h3 class="font-display text-lg font-bold text-pine">Value-Added Foods</h3>
+                            <p class="text-xs text-charcoal/75">Fresh packs plus Dried, Pickle, and Flavoured Powder to maximize shelf life.</p>
+                        </div>
+                        <div class="rounded-2xl bg-pine text-cream p-5 space-y-2">
+                            <span class="font-nav text-[10px] font-bold uppercase tracking-widest text-gold">Step 4 &#8634;</span>
+                            <h3 class="font-display text-lg font-bold">Spent Substrate Compost</h3>
+                            <p class="text-xs text-cream/85">Organic spent substrate returned safely as soil enrichment.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 7: RECIPES ==================== -->
+        <div id="view-recipes" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Kitchen Inspiration</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine">Everyday Pakistani &amp; Fusion Recipes</h1>
+                    <p class="text-sm text-charcoal/75 font-light">Tap any recipe to check off ingredients and shop the exact MycoBite product.</p>
+                </div>
+                <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 8: CONTACT & WHOLESALE ==================== -->
+        <div id="view-contact" class="view-section hidden">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">Get in Touch</span>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-pine">Contact &amp; Wholesale</h1>
+                        <p class="text-sm text-charcoal/80 leading-relaxed font-light">Questions, bulk restaurant orders for Fresh Oyster Mushrooms, or retail distribution? Reach us directly.</p>
+                        <div class="space-y-3 pt-2 text-sm">
+                            <div class="bg-white rounded-2xl p-4 border border-pine/10">
+                                <span class="font-nav text-[10px] font-semibold uppercase text-earth block">Location</span>
+                                <strong class="text-pine">Mianwali, Pakistan</strong>
+                            </div>
+                            <a id="contact-shopify-card" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-4 border border-pine/10 hover:border-gold transition-colors">
+                                <span class="font-nav text-[10px] font-semibold uppercase text-earth block">Official Shopify Store</span>
+                                <strong class="text-pine">azqelle12.myshopify.com &nearr;</strong>
+                            </a>
+                            <a id="contact-ig-card" href="https://www.instagram.com/mycobite_01?utm_source=qr&evlk=MWU0N3lqanJyOG8xcw==" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-4 border border-pine/10 hover:border-gold transition-colors">
+                                <span class="font-nav text-[10px] font-semibold uppercase text-earth block">Instagram</span>
+                                <strong class="text-pine">@mycobite_01 &nearr;</strong>
+                            </a>
+                            <a id="contact-fb-card" href="https://www.facebook.com/profile.php?id=61598142545338&rdid=VTDEoQiK5r7g31eP&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1cURqJ3e3M%2F#" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl p-4 border border-pine/10 hover:border-gold transition-colors">
+                                <span class="font-nav text-[10px] font-semibold uppercase text-earth block">Facebook</span>
+                                <strong class="text-pine">MycoBite Official Page &nearr;</strong>
+                            </a>
+                            <div class="bg-white rounded-2xl p-4 border border-pine/10">
+                                <span class="font-nav text-[10px] font-semibold uppercase text-earth block">WhatsApp / Phone</span>
+                                <strong id="contact-wa-display" class="text-pine">Configure in Manage Images &amp; Store</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-gold/30 shadow-sm space-y-4">
+                            <h2 class="font-display text-2xl font-bold text-pine">Send an Inquiry</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input id="inq-name" type="text" required placeholder="Full Name *" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-pine/15 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30" />
+                                <input id="inq-contact" type="text" required placeholder="Email or Phone / WhatsApp *" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-pine/15 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30" />
+                            </div>
+                            <select id="inq-type" class="w-full px-4 py-3 rounded-xl bg-alabaster border border-pine/15 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30">
+                                <option>Retail Order</option>
+                                <option>Restaurant &amp; Bulk</option>
+                                <option>Distribution</option>
+                                <option>General</option>
+                            </select>
+                            <textarea id="inq-msg" rows="4" required placeholder="Tell us which products, quantities, and city..." class="w-full px-4 py-3 rounded-xl bg-alabaster border border-pine/15 text-sm focus:outline-none focus:ring-2 focus:ring-forest/30 resize-none"></textarea>
+                            <button type="submit" class="px-8 py-3.5 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase tracking-wider hover:bg-forest transition-colors">Submit &amp; Generate WhatsApp Preview</button>
+                            <div id="inq-preview-box" class="hidden rounded-2xl bg-sage/20 border border-pine/20 p-4 space-y-2">
+                                <pre id="inq-preview-text" class="text-xs whitespace-pre-wrap font-body text-charcoal"></pre>
+                                <button type="button" onclick="copyTextValue(document.getElementById('inq-preview-text').textContent, 'WhatsApp inquiry copied!')" class="px-4 py-2 rounded-full bg-pine text-cream text-xs font-nav font-semibold">Copy WhatsApp Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="font-nav text-xs font-semibold uppercase tracking-[0.2em] text-earth">FAQ</span>
+                        <h2 class="font-display text-3xl font-bold text-pine mt-1">Frequently Asked Questions</h2>
+                    </div>
+                    <div id="faq-list" class="space-y-3"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-pine text-cream pt-16 pb-10 border-t border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-cream/15">
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="inline-block bg-cream px-3 py-2 rounded-2xl shadow-lg border border-gold/40">
+                        <div class="w-28 h-24 flex items-center justify-center real-logo-slot"></div>
+                    </div>
+                    <p class="font-display italic text-gold text-base">"Nature's Goodness, One Bite at a Time."</p>
+                    <p class="text-xs text-cream/75 font-light max-w-xs leading-relaxed">Locally cultivated oyster mushrooms and value-added mushroom foods from Mianwali, Pakistan.</p>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-nav text-xs font-bold uppercase tracking-wider text-gold">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white">Home</button></li>
+                        <li><button onclick="navigateTo('shop')" class="hover:text-white">Shop</button></li>
+                        <li><button onclick="navigateTo('gallery')" class="hover:text-white">Packaging &amp; Labels</button></li>
+                        <li><button onclick="navigateTo('story')" class="hover:text-white">Our Story</button></li>
+                        <li><button onclick="navigateTo('cultivation')" class="hover:text-white">Cultivation</button></li>
+                        <li><button onclick="navigateTo('sustainability')" class="hover:text-white">Sustainability</button></li>
+                        <li><button onclick="navigateTo('recipes')" class="hover:text-white">Recipes</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-white">Contact</button></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-nav text-xs font-bold uppercase tracking-wider text-gold">Connect &amp; Shop</h4>
+                    <ul class="space-y-2.5 text-xs text-cream/85">
+                        <li><a href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="hover:text-white font-semibold">Shopify Store &nearr;</a></li>
+                        <li><a href="https://www.instagram.com/mycobite_01?utm_source=qr&evlk=MWU0N3lqanJyOG8xcw==" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram (@mycobite_01) &nearr;</a></li>
+                        <li><a href="https://www.facebook.com/profile.php?id=61598142545338&rdid=VTDEoQiK5r7g31eP&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1cURqJ3e3M%2F#" target="_blank" rel="noopener noreferrer" class="hover:text-white">Facebook Page &nearr;</a></li>
+                    </ul>
+                    <div class="pt-3 space-y-1.5 text-xs text-cream/75">
+                        <button onclick="openPolicyModal('privacy')" class="block hover:text-white">Privacy Policy</button>
+                        <button onclick="openPolicyModal('shipping')" class="block hover:text-white">Shipping &amp; Handling</button>
+                        <button onclick="openPolicyModal('allergen')" class="block hover:text-white">Allergen &amp; Freshness Notice</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-nav text-xs font-bold uppercase tracking-wider text-gold">Newsletter</h4>
+                    <p class="text-xs text-cream/75 font-light">Get fresh harvest alerts and offers from Mianwali.</p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2">
+                        <input type="email" required placeholder="Your email address" class="w-full px-4 py-2.5 rounded-full bg-white text-charcoal text-xs focus:outline-none" />
+                        <button type="submit" class="w-full py-2.5 rounded-full bg-gold text-pine font-nav text-xs font-bold uppercase tracking-wider hover:bg-cream transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 text-center sm:flex sm:items-center sm:justify-between text-xs text-cream/70 font-nav">
+                <p>&copy; 2026 MycoBite. All Rights Reserved.</p>
+                <p class="mt-2 sm:mt-0">Mianwali, Pakistan</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING "MANAGE IMAGES & STORE" BUTTON ==================== -->
+    <button onclick="openManagerDrawer()" class="fixed bottom-4 left-4 z-30 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/95 text-pine border border-gold/60 shadow-lg hover:bg-pine hover:text-cream transition-all font-nav text-[11px] font-semibold backdrop-blur-sm">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/></svg>
+        <span>Manage Images &amp; Store</span>
+    </button>
+
+    <!-- ==================== MANAGE IMAGES & STORE DRAWER ==================== -->
+    <div id="manager-drawer-container" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeManagerDrawer()" class="absolute inset-0 bg-charcoal/55 backdrop-blur-sm"></div>
+        <aside id="manager-drawer" class="absolute left-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col drawer-slide -translate-x-full">
+            <div class="px-6 py-5 bg-pine text-cream flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-xl font-bold">Manage Images &amp; Store</h3>
+                    <p class="text-[11px] font-nav text-gold">IndexedDB persistent media &amp; live config</p>
+                </div>
+                <button onclick="closeManagerDrawer()" class="text-2xl leading-none hover:text-gold">&times;</button>
+            </div>
+
+            <div class="flex border-b border-pine/10 bg-white px-2 pt-2 text-[11px] font-nav font-semibold">
+                <button onclick="switchMgrTab('images')" data-tab="images" class="mgr-tab flex-1 py-2.5 border-b-2 border-pine text-pine">Images &amp; Upload</button>
+                <button onclick="switchMgrTab('store')" data-tab="store" class="mgr-tab flex-1 py-2.5 border-b-2 border-transparent text-charcoal/60">Prices &amp; Links</button>
+                <button onclick="switchMgrTab('export')" data-tab="export" class="mgr-tab flex-1 py-2.5 border-b-2 border-transparent text-charcoal/60">Export</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 text-xs space-y-4">
+                <div id="mgr-tab-images" class="mgr-panel space-y-4">
+                    <!-- Drag & Drop Bulk Auto-Matcher -->
+                    <div id="bulk-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDropFiles(event)" class="bg-white rounded-2xl p-4 border-2 border-dashed border-gold/60 text-center space-y-2 transition-colors">
+                        <h4 class="font-nav font-bold uppercase text-pine">Bulk Multi-File Auto-Matcher</h4>
+                        <p class="text-[11px] text-charcoal/70 leading-relaxed">Drag &amp; drop or select multiple images at once. Automatically matches Logo, all 4 Pouches, all 4 Official Labels &amp; all 4 Trio editions (saved persistently via IndexedDB).</p>
+                        <button onclick="triggerGlobalFilePicker()" class="w-full py-2.5 rounded-full bg-pine text-cream font-nav font-semibold uppercase hover:bg-forest">Select All Images at Once</button>
+                    </div>
+
+                    <div id="mgr-individual-slots" class="space-y-2.5"></div>
+
+                    <button onclick="clearSavedImages()" class="w-full py-2.5 rounded-full border border-earth text-earth font-nav font-semibold hover:bg-earth/10">Clear Saved Images</button>
+                </div>
+
+                <div id="mgr-tab-store" class="mgr-panel hidden space-y-4">
+                    <div class="bg-white rounded-2xl p-4 border border-pine/10 space-y-2.5">
+                        <h4 class="font-nav font-bold uppercase text-pine">Store &amp; Social Links</h4>
+                        <input id="cfg-shopify" type="url" placeholder="Shopify Store URL" oninput="updateConfigField('shopifyUrl', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-pine/15" />
+                        <input id="cfg-ig" type="url" placeholder="Instagram URL" oninput="updateConfigField('instagramUrl', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-pine/15" />
+                        <input id="cfg-fb" type="url" placeholder="Facebook URL" oninput="updateConfigField('facebookUrl', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-pine/15" />
+                        <input id="cfg-tt" type="url" placeholder="TikTok URL (optional)" oninput="updateConfigField('tiktokUrl', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-pine/15" />
+                        <input id="cfg-wa" type="text" placeholder="WhatsApp Number" oninput="updateConfigField('whatsapp', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-pine/15" />
+                        <input id="cfg-email" type="email" placeholder="Business Email" oninput="updateConfigField('email', this.value)" class="w-full px-3 py-2 rounded-xl bg-alabaster border border-pine/15" />
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-pine/10 space-y-2.5">
+                        <h4 class="font-nav font-bold uppercase text-pine">Editable Prices (PKR)</h4>
+                        <div id="mgr-price-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <div id="mgr-tab-export" class="mgr-panel hidden space-y-3">
+                    <div class="bg-white rounded-2xl p-4 border border-pine/10 space-y-3">
+                        <h4 class="font-nav font-bold uppercase text-pine">Copy Store Config JSON</h4>
+                        <button onclick="copyTextValue(JSON.stringify(SITE_CONFIG, null, 2), 'Config JSON copied!')" class="w-full py-2.5 rounded-full bg-pine text-cream font-nav font-semibold uppercase">Copy Updated Config</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeProductModal()" class="absolute inset-0 bg-charcoal/55 backdrop-blur-sm"></div>
+        <div id="product-modal-content" class="relative z-10 w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-gold/40 overflow-hidden max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- Compare All 4 Labels Side-by-Side Modal -->
+    <div id="compare-labels-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCompareLabelsModal()" class="absolute inset-0 bg-charcoal/65 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-6xl bg-cream rounded-3xl shadow-2xl border border-gold/40 p-5 sm:p-8 max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between border-b border-pine/10 pb-3">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-pine">Compare All 4 Official Labels</h3>
+                    <p class="text-xs text-charcoal/70">Side-by-side ingredients, dates, batch numbers, and net weights.</p>
+                </div>
+                <button onclick="closeCompareLabelsModal()" class="text-2xl leading-none text-charcoal/60 hover:text-pine">&times;</button>
+            </div>
+            <div id="compare-labels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+    </div>
+
+    <!-- Lightbox Zoom Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeLightbox()" class="absolute inset-0 bg-charcoal/85 backdrop-blur-sm"></div>
+        <div class="relative z-10 max-w-5xl w-full bg-white rounded-3xl p-4 sm:p-6 shadow-2xl space-y-3 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <h3 id="lightbox-caption" class="font-display text-lg font-bold text-pine"></h3>
+                    <p id="lightbox-sub" class="text-[11px] font-nav text-earth"></p>
+                </div>
+                <button onclick="closeLightbox()" class="text-2xl leading-none text-charcoal/60 hover:text-pine">&times;</button>
+            </div>
+            <div id="lightbox-body" class="max-h-[65vh] overflow-hidden flex items-center justify-center bg-alabaster rounded-2xl border border-gold/25 p-2"></div>
+            <div id="lightbox-meta" class="text-xs text-charcoal/80 bg-cream/60 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4">
+        <div onclick="closeSearchModal()" class="absolute inset-0 bg-charcoal/55 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-pine/15 overflow-hidden">
+            <div class="p-4 border-b border-pine/10 flex items-center gap-3">
+                <svg class="w-5 h-5 text-pine" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                <input id="global-search-input" type="text" oninput="runGlobalSearch()" placeholder="Search products, ingredients, batch, or recipes..." class="flex-1 text-sm focus:outline-none" />
+                <button onclick="closeSearchModal()" class="text-2xl leading-none text-charcoal/50">&times;</button>
+            </div>
+            <div id="global-search-results" class="p-4 max-h-96 overflow-y-auto space-y-2 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Demo Checkout / Order Summary Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-charcoal/60 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gold/40 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between border-b border-pine/10 pb-3">
+                <div>
+                    <h3 class="font-display text-2xl font-bold text-pine">Order Summary &amp; Checkout</h3>
+                    <p class="text-xs text-earth font-nav">Pakistan Delivery &bull; Cash / WhatsApp / Shopify</p>
+                </div>
+                <button onclick="closeCheckoutModal()" class="text-2xl leading-none text-charcoal/50">&times;</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <input id="chk-name" type="text" placeholder="Full Name" class="px-3.5 py-2.5 rounded-xl bg-alabaster border border-pine/15" />
+                <input id="chk-phone" type="text" placeholder="Phone / WhatsApp" class="px-3.5 py-2.5 rounded-xl bg-alabaster border border-pine/15" />
+                <input id="chk-city" type="text" value="Mianwali" placeholder="City" class="px-3.5 py-2.5 rounded-xl bg-alabaster border border-pine/15" />
+                <input id="chk-address" type="text" placeholder="Delivery Address" class="px-3.5 py-2.5 rounded-xl bg-alabaster border border-pine/15" />
+            </div>
+            <div id="chk-summary-box" class="bg-cream/70 rounded-2xl p-4 text-xs space-y-2 border border-pine/10"></div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="copyWhatsAppOrder(true)" class="flex-1 py-3 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase hover:bg-forest">Copy Order for WhatsApp</button>
+                <a href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-gold text-pine font-nav text-xs font-bold uppercase text-center hover:bg-cream border border-gold">Continue to Shopify &nearr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Policy Modal -->
+    <div id="policy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closePolicyModal()" class="absolute inset-0 bg-charcoal/55 backdrop-blur-sm"></div>
+        <div class="relative z-10 w-full max-w-xl bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-pine/15 space-y-4">
+            <div class="flex items-start justify-between border-b border-pine/10 pb-3">
+                <h3 id="policy-title" class="font-display text-2xl font-bold text-pine"></h3>
+                <button onclick="closePolicyModal()" class="text-2xl leading-none text-charcoal/50">&times;</button>
+            </div>
+            <div id="policy-body" class="text-sm text-charcoal/80 leading-relaxed space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==================== CART DRAWER ==================== -->
+    <div id="cart-drawer-container" class="fixed inset-0 z-50 hidden">
+        <div onclick="closeCartDrawer()" class="absolute inset-0 bg-charcoal/50 backdrop-blur-sm"></div>
+        <aside id="cart-drawer" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col drawer-slide translate-x-full">
+            <div class="px-6 py-5 bg-pine text-cream flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-xl font-bold">Your Cart</h3>
+                    <p id="cart-count-subtitle" class="text-[11px] font-nav text-gold">0 items</p>
+                </div>
+                <button onclick="closeCartDrawer()" class="text-2xl leading-none hover:text-gold">&times;</button>
+            </div>
+
+            <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <div class="p-5 bg-white border-t border-pine/10 space-y-3">
+                <div class="flex gap-2">
+                    <input id="promo-input" type="text" placeholder="Promo code (MYCO10)" class="flex-1 px-3.5 py-2 rounded-xl bg-alabaster border border-pine/15 text-xs focus:outline-none uppercase" />
+                    <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-pine text-cream font-nav text-xs font-semibold hover:bg-forest">Apply</button>
+                </div>
+                <div class="space-y-1 text-xs font-nav">
+                    <div class="flex justify-between text-charcoal/75">
+                        <span>Subtotal</span>
+                        <span id="cart-orig-subtotal">Rs 0</span>
+                    </div>
+                    <div id="cart-discount-row" class="hidden justify-between text-earth font-semibold">
+                        <span>Discount (MYCO10 — 10%)</span>
+                        <span id="cart-discount-text">− Rs 0</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-bold text-pine pt-1 border-t border-pine/10">
+                        <span>Total</span>
+                        <span id="cart-total-text">Rs 0</span>
+                    </div>
+                </div>
+                <button onclick="openCheckoutModal()" class="w-full py-3 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase tracking-wider hover:bg-forest transition-colors">
+                    Proceed to Order Summary
+                </button>
+                <a id="cart-shopify-cta" href="https://azqelle12.myshopify.com/" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 rounded-full border border-pine/25 text-pine font-nav text-xs font-semibold text-center hover:bg-cream transition-colors">
+                    Checkout on Shopify &nearr;
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-pine text-cream text-xs font-nav font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]"></div>
+
+    <script>
+        // ==================== DEFAULT REAL STORE DATA ====================
+        const DEFAULT_CONFIG = {
+            brandName: 'MYCOBITE',
+            tagline: "Nature's Goodness, One Bite at a Time.",
+            shopifyUrl: 'https://azqelle12.myshopify.com/',
+            instagramUrl: 'https://www.instagram.com/mycobite_01?utm_source=qr&evlk=MWU0N3lqanJyOG8xcw==',
+            instagramHandle: '@mycobite_01',
+            facebookUrl: 'https://www.facebook.com/profile.php?id=61598142545338&rdid=VTDEoQiK5r7g31eP&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1cURqJ3e3M%2F#',
+            tiktokUrl: '',
+            whatsapp: '',
+            email: '',
+            activeTrioId: 'ed-natural',
+            logoFile: 'mycobite logo.jpg',
+            editions: [
+                { id: 'ed-natural', short: 'Natural', title: 'Mycobite Natural Mushroom Collection', file: 'Mycobite Natural Mushroom Collection-2_2.png', aliases: ['Mycobite Natural Mushroom Collection-2.png'] },
+                { id: 'ed-organic-3', short: 'Organic 3', title: 'MyCobite Organic Mushroom Collection 3', file: 'MyCobite Organic Mushroom Collection-3_2.png', aliases: ['MyCobite Organic Mushroom Collection-3.png'] },
+                { id: 'ed-trio-1', short: 'Organic Trio 1', title: 'MYCOBITE Organic Mushroom Trio 1', file: 'MYCOBITE Organic Mushroom Trio-1_2.png', aliases: ['MYCOBITE Organic Mushroom Trio-1.png'] },
+                { id: 'ed-trio-4', short: 'Trio Packaging 4', title: 'Mycobite Mushroom Trio Packaging 4', file: 'Mycobite Mushroom Trio Packaging-4_2.png', aliases: ['Mycobite Mushroom Trio Packaging-4.png'] }
+            ],
+            products: [
+                {
+                    id: 'fresh-oyster',
+                    name: 'Fresh Oyster Mushrooms',
+                    category: 'Fresh',
+                    pouchFile: 'Mycobite_pouch_fresh.png',
+                    labelFile: 'Mycobite_label_fresh.png',
+                    price: 35,
+                    netWt: '50 g',
+                    ingredients: 'Fresh oyster mushrooms (100%).',
+                    dates: 'Packed: 1 April 2027 | Use by: 3 April 2027',
+                    storage: 'Keep refrigerated. Cook before eating.',
+                    batch: 'MB-M-0427',
+                    allergen: '',
+                    uses: 'Pizzas, stir-fries, pasta, soups, curries.',
+                    wholesaleNote: 'Need larger quantities for restaurants or wholesale? Contact us via WhatsApp or the Wholesale form.'
+                },
+                {
+                    id: 'dried-oyster',
+                    name: 'Dried Oyster Mushrooms',
+                    category: 'Pantry',
+                    pouchFile: 'Mycobite_pouch_dried (2).png',
+                    labelFile: 'Mycobite_label_dried.png',
+                    price: 350,
+                    netWt: '50 g',
+                    ingredients: 'Dried oyster mushrooms (100%).',
+                    dates: 'MFG: April 2027 | EXP: October 2027',
+                    storage: 'Keep sealed in a cool, dry place.',
+                    batch: 'MB-D-0427',
+                    allergen: '',
+                    uses: 'Soups, rice dishes, curries, sauces.',
+                    wholesaleNote: ''
+                },
+                {
+                    id: 'mushroom-pickle',
+                    name: 'Mushroom Pickle',
+                    category: 'Pantry',
+                    pouchFile: 'Mycobite_pouch_pickle (2).png',
+                    labelFile: 'Mycobite_label_pickle.png',
+                    price: 500,
+                    netWt: '300 g',
+                    ingredients: 'Oyster mushrooms, mustard oil, vinegar, red chilli, garlic, salt, turmeric, fennel, fenugreek. Contains mustard.',
+                    dates: 'MFG: April 2027 | EXP: October 2027',
+                    storage: 'Use a clean, dry spoon; keep tightly sealed.',
+                    batch: 'MB-P-0427',
+                    allergen: 'Contains mustard',
+                    uses: 'Parathas, rice, traditional meals, snacks.',
+                    wholesaleNote: ''
+                },
+                {
+                    id: 'flavoured-powder',
+                    name: 'Flavoured Mushroom Powder',
+                    category: 'Pantry',
+                    pouchFile: 'Mycobite_pouch_powder (3).png',
+                    labelFile: 'Mycobite_label_powder.png',
+                    price: 650,
+                    netWt: '100 g',
+                    ingredients: 'Dried oyster mushroom powder, salt, garlic powder, black pepper, cumin, coriander.',
+                    dates: 'MFG: April 2027 | EXP: October 2027',
+                    storage: 'Store airtight in a cool, dry place away from moisture.',
+                    batch: 'MB-F-0427',
+                    allergen: '',
+                    uses: 'Soups, gravies, sauces, noodles, everyday seasoning.',
+                    wholesaleNote: ''
+                }
+            ],
+            bundles: [
+                {
+                    id: 'bundle-full',
+                    name: 'The Full 4-Pack Collection',
+                    subtitle: 'Fresh 50 g + Dried 50 g + Pickle 300 g + Flavoured Powder 100 g',
+                    productIds: ['fresh-oyster', 'dried-oyster', 'mushroom-pickle', 'flavoured-powder'],
+                    price: 1535
+                },
+                {
+                    id: 'bundle-trio',
+                    name: 'The Pantry Trio Bundle',
+                    subtitle: 'Dried 50 g + Pickle 300 g + Flavoured Powder 100 g',
+                    productIds: ['dried-oyster', 'mushroom-pickle', 'flavoured-powder'],
+                    price: 1500
+                }
+            ],
+            recipes: [
+                {
+                    id: 'r1',
+                    productId: 'fresh-oyster',
+                    title: 'Crispy Oyster Mushroom Stir-Fry',
+                    time: '15 mins',
+                    desc: 'Golden seared oyster mushroom strips tossed with garlic, ginger, soy, and black pepper.',
+                    ingredients: ['50 g–150 g Fresh Oyster Mushrooms', '2 cloves garlic, sliced', '1 tbsp cooking oil', 'Pinch of salt & black pepper']
+                },
+                {
+                    id: 'r2',
+                    productId: 'dried-oyster',
+                    title: 'Creamy Mushroom Soup & Pulao',
+                    time: '25 mins',
+                    desc: 'Soak dried oyster mushrooms in warm water to infuse rich umami broth into soups or fragrant rice.',
+                    ingredients: ['50 g Dried Oyster Mushrooms', '2 cups warm soaking water', '1 medium onion, diced', 'Butter or oil, salt & cumin']
+                },
+                {
+                    id: 'r3',
+                    productId: 'mushroom-pickle',
+                    title: 'Desi Paratha & Daal-Chawal Pairing',
+                    time: '5 mins',
+                    desc: 'Add a tangy, spiced kick to crisp flaky parathas or classic homestyle daal-chawal.',
+                    ingredients: ['2 tbsp MycoBite Mushroom Pickle', 'Hot parathas or steamed rice & daal', 'Cool mint raita on the side']
+                },
+                {
+                    id: 'r4',
+                    productId: 'flavoured-powder',
+                    title: 'Savoury Masala Gravy & Noodles',
+                    time: '10 mins',
+                    desc: 'Boost everyday gravies, soups, or noodles with natural garlic-cumin oyster mushroom seasoning.',
+                    ingredients: ['1–2 tsp Flavoured Mushroom Powder', 'Prepared noodles, soup, or curry base', 'Fresh coriander garnish']
+                }
+            ],
+            faqs: [
+                { q: 'How long do Fresh Oyster Mushrooms last?', a: 'Check the printed date on the official label: Packed 1 April 2027, Use by 3 April 2027. Always keep refrigerated and cook before eating.' },
+                { q: 'Does the Mushroom Pickle contain any allergens?', a: 'Yes — the official label clearly states: Contains mustard (prepared with mustard oil and spices).' },
+                { q: 'How do I store the Pantry range?', a: 'Keep Dried Oyster Mushrooms, Mushroom Pickle, and Flavoured Mushroom Powder tightly sealed in a cool, dry place. Use a clean, dry spoon for the pickle.' },
+                { q: 'How can I order from MycoBite?', a: 'Order online via our Shopify store (azqelle12.myshopify.com), or build your cart here, apply MYCO10 for 10% off, and copy your formatted WhatsApp order summary.' }
+            ]
+        };
+
+        const POLICIES = {
+            privacy: { title: 'Privacy Policy', html: '<p>Your uploaded image previews are saved locally inside your browser using IndexedDB (with safe fallback) so they remain private to your device.</p>' },
+            shipping: { title: 'Shipping & Handling', html: '<p>Fresh Oyster Mushrooms are packed with refrigeration guidance. Pantry items are sealed pouches shipped across Pakistan via our Shopify store (azqelle12.myshopify.com).</p>' },
+            allergen: { title: 'Allergen & Freshness Notice', html: '<p><strong>Mushroom Pickle:</strong> Contains mustard. <strong>Fresh Oyster Mushrooms:</strong> Keep refrigerated and cook before eating. Always verify printed batch and date labels upon delivery.</p>' }
+        };
+
+        // ==================== STATE ====================
+        let SITE_CONFIG = loadConfig();
+        let IMAGE_MAP = {}; // slotKey -> dataUrl (loaded from IndexedDB)
+        let pendingSingleSlotKey = null;
+        let cardViewMode = {}; // productId -> 'pouch' | 'label'
+        let activeShopCategory = 'all';
+        let activeGalleryTab = 'pouches';
+        let wishlist = new Set();
+        let cart = [];
+        let promoApplied = false;
+
+        // ==================== INDEXEDDB PERSISTENT STORAGE ====================
+        const DB_NAME = 'mycobite_media_db_v1';
+        const STORE_NAME = 'images';
+        function openMediaDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) return reject('No IndexedDB');
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = e => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+        async function dbSetImage(key, dataUrl) {
+            IMAGE_MAP[key] = dataUrl;
+            try {
+                const db = await openMediaDB();
+                await new Promise((res, rej) => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(dataUrl, key);
+                    tx.oncomplete = res; tx.onerror = rej;
+                });
+            } catch {
+                try { if (dataUrl.length < 350000) localStorage.setItem('mb_img_' + key, dataUrl); } catch {}
+            }
+        }
+        async function dbLoadAllImages() {
+            try {
+                const db = await openMediaDB();
+                const all = await new Promise((res, rej) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const store = tx.objectStore(STORE_NAME);
+                    const out = {};
+                    const req = store.openCursor();
+                    req.onsuccess = e => {
+                        const c = e.target.result;
+                        if (c) { out[c.key] = c.value; c.continue(); }
+                        else res(out);
+                    };
+                    req.onerror = rej;
+                });
+                IMAGE_MAP = all || {};
+            } catch {}
+            refreshAll();
+        }
+        async function clearSavedImages() {
+            IMAGE_MAP = {};
+            try {
+                const db = await openMediaDB();
+                await new Promise(res => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).clear();
+                    tx.oncomplete = res;
+                });
+            } catch {}
+            refreshAll();
+            showToast('Cleared all saved images.');
+        }
+
+        function loadConfig() {
+            try {
+                const raw = localStorage.getItem('mycobite_store_cfg_v6');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return { ...DEFAULT_CONFIG, ...parsed, products: DEFAULT_CONFIG.products.map(p => {
+                        const saved = (parsed.products || []).find(sp => sp.id === p.id);
+                        return saved ? { ...p, price: saved.price } : p;
+                    }) };
+                }
+            } catch {}
+            return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        }
+        function saveConfig() {
+            try { localStorage.setItem('mycobite_store_cfg_v6', JSON.stringify(SITE_CONFIG)); } catch {}
+        }
+
+        // ==================== MEDIA SLOTS & ONERROR FALLBACK ====================
+        function getImgSrc(slotKey, defaultFile) {
+            return IMAGE_MAP[slotKey] || defaultFile;
+        }
+        function imgHtml(slotKey, defaultFile, alt, extraClass = '') {
+            const src = getImgSrc(slotKey, defaultFile);
+            const safeFile = defaultFile.replace(/'/g, "\\'");
+            return `<img src="${src}" alt="${alt}" class="${extraClass}" onerror="handleMissingImg(this, '${slotKey}', '${safeFile}')" />`;
+        }
+        function handleMissingImg(imgEl, slotKey, filename) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.onclick = (e) => { e.stopPropagation(); triggerSingleSlotPicker(slotKey); };
+            btn.className = 'w-full h-full min-h-[72px] p-2.5 rounded-xl border border-dashed border-pine/35 bg-cream/95 text-pine hover:bg-sage/25 transition-colors flex flex-col items-center justify-center text-center gap-1 cursor-pointer';
+            btn.innerHTML = `<span class="text-[10px] font-nav font-semibold leading-snug">Attach<br/>“${filename}”</span>`;
+            imgEl.replaceWith(btn);
+        }
+
+        function triggerGlobalFilePicker() { document.getElementById('global-file-picker').click(); }
+        function triggerSingleSlotPicker(slotKey) {
+            pendingSingleSlotKey = slotKey;
+            document.getElementById('single-slot-picker').click();
+        }
+        function fileToDataUrl(file) {
+            return new Promise(res => {
+                const r = new FileReader();
+                r.onload = e => res(e.target.result);
+                r.readAsDataURL(file);
+            });
+        }
+        async function handleSingleSlotSelect(e) {
+            const file = e.target.files?.[0];
+            if (!file || !pendingSingleSlotKey) return;
+            const url = await fileToDataUrl(file);
+            await dbSetImage(pendingSingleSlotKey, url);
+            pendingSingleSlotKey = null;
+            e.target.value = '';
+            refreshAll();
+            showToast('Image attached & saved persistently!');
+        }
+
+        function matchFilenameToSlot(filename) {
+            const n = filename.toLowerCase().trim();
+            if (n.includes('logo') || n.includes('mushroom mate')) return 'logo';
+            if (n.includes('pouch_fresh')) return 'pouch_fresh-oyster';
+            if (n.includes('pouch_dried')) return 'pouch_dried-oyster';
+            if (n.includes('pouch_pickle')) return 'pouch_mushroom-pickle';
+            if (n.includes('pouch_powder')) return 'pouch_flavoured-powder';
+            if (n.includes('label_fresh')) return 'label_fresh-oyster';
+            if (n.includes('label_dried')) return 'label_dried-oyster';
+            if (n.includes('label_pickle')) return 'label_mushroom-pickle';
+            if (n.includes('label_powder')) return 'label_flavoured-powder';
+            if (n.includes('collection-2') || n.includes('natural mushroom collection')) return 'trio_ed-natural';
+            if (n.includes('collection-3') || n.includes('organic mushroom collection')) return 'trio_ed-organic-3';
+            if (n.includes('trio-1') || n.includes('organic mushroom trio')) return 'trio_ed-trio-1';
+            if (n.includes('packaging-4') || n.includes('trio packaging')) return 'trio_ed-trio-4';
+            return null;
+        }
+        async function processBulkFiles(fileList) {
+            const files = Array.from(fileList || []);
+            let matched = 0;
+            for (const f of files) {
+                const slot = matchFilenameToSlot(f.name);
+                if (slot) {
+                    const url = await fileToDataUrl(f);
+                    await dbSetImage(slot, url);
+                    matched++;
+                }
+            }
+            refreshAll();
+            showToast(matched ? `Matched & saved ${matched} image(s)!` : 'No matching filenames found. Use individual slot uploaders.');
+        }
+        function handleBulkFileSelect(e) { processBulkFiles(e.target.files); e.target.value = ''; }
+        function handleDragOver(e) { e.preventDefault(); document.getElementById('bulk-dropzone').classList.add('dropzone-active'); }
+        function handleDragLeave() { document.getElementById('bulk-dropzone').classList.remove('dropzone-active'); }
+        function handleDropFiles(e) { e.preventDefault(); handleDragLeave(); processBulkFiles(e.dataTransfer.files); }
+
+        // ==================== RENDERERS ====================
+        function renderAllLogoSlots() {
+            document.querySelectorAll('.real-logo-slot').forEach(slot => {
+                slot.innerHTML = imgHtml('logo', SITE_CONFIG.logoFile, 'MYCOBITE Official Logo', 'w-full h-full object-contain logo-multiply');
+            });
+        }
+        function setActiveEdition(id) {
+            SITE_CONFIG.activeTrioId = id;
+            saveConfig();
+            renderHeroTrio();
+            if (activeGalleryTab === 'trios') renderGallery();
+        }
+        function renderHeroTrio() {
+            const ed = SITE_CONFIG.editions.find(x => x.id === SITE_CONFIG.activeTrioId) || SITE_CONFIG.editions[0];
+            document.getElementById('hero-trio-frame').innerHTML = `
+                <div class="w-full aspect-[16/10] bg-alabaster rounded-2xl overflow-hidden flex items-center justify-center cursor-pointer" onclick="openLightbox('trio_${ed.id}', '${ed.file}', '${ed.title}', 'Official Trio Collection Edition', '')">
+                    ${imgHtml('trio_' + ed.id, ed.file, ed.title, 'w-full h-full object-contain')}
+                </div>
+            `;
+            document.getElementById('hero-edition-tabs').innerHTML = SITE_CONFIG.editions.map(e => {
+                const act = e.id === SITE_CONFIG.activeTrioId;
+                return `<button onclick="setActiveEdition('${e.id}')" class="px-2.5 py-2 rounded-xl text-[10px] font-nav font-semibold border transition-all truncate ${act ? 'bg-pine text-cream border-pine shadow-sm' : 'bg-white text-pine border-pine/15 hover:border-pine/40'}">${e.short}</button>`;
+            }).join('');
+        }
+
+        function setCardViewMode(pid, mode) {
+            cardViewMode[pid] = mode;
+            renderHomeProducts();
+            renderShopGrid();
+        }
+        function toggleWishlist(pid) {
+            if (wishlist.has(pid)) { wishlist.delete(pid); showToast('Removed from wishlist.'); }
+            else { wishlist.add(pid); showToast('Saved to wishlist!'); }
+            document.getElementById('wishlist-badge').textContent = wishlist.size;
+            renderHomeProducts();
+            renderShopGrid();
+        }
+        function buildProductCard(p) {
+            const mode = cardViewMode[p.id] || 'pouch';
+            const slotKey = (mode === 'label' ? 'label_' : 'pouch_') + p.id;
+            const file = mode === 'label' ? p.labelFile : p.pouchFile;
+            const saved = wishlist.has(p.id);
+            return `
+                <article class="card-lift bg-white rounded-3xl border border-gold/30 p-4 flex flex-col">
+                    <!-- Segmented Toggle: Pouch | Label -->
+                    <div class="flex bg-cream/90 p-1 rounded-full mb-3 border border-pine/10 text-[10px] font-nav font-semibold">
+                        <button onclick="setCardViewMode('${p.id}', 'pouch')" class="flex-1 py-1.5 rounded-full transition-all ${mode === 'pouch' ? 'bg-pine text-cream shadow-sm' : 'text-pine/75 hover:text-pine'}">Pouch</button>
+                        <button onclick="setCardViewMode('${p.id}', 'label')" class="flex-1 py-1.5 rounded-full transition-all ${mode === 'label' ? 'bg-pine text-cream shadow-sm' : 'text-pine/75 hover:text-pine'}">Label</button>
+                    </div>
+
+                    <!-- Object-Contain Media Frame -->
+                    <div class="media-frame aspect-[3/4] p-2 cursor-pointer relative" onclick="openProductModal('${p.id}', '${mode}')">
+                        <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" class="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-white/95 border border-pine/15 flex items-center justify-center text-pine hover:text-earth shadow-sm" aria-label="Save">
+                            <svg class="w-4 h-4" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+                        </button>
+                        ${imgHtml(slotKey, file, p.name + ' ' + mode)}
+                    </div>
+
+                    <!-- Real Label Specs -->
+                    <div class="flex items-center justify-between gap-2 mt-3 text-[10px] font-nav">
+                        <span class="px-2 py-0.5 rounded-full bg-cream text-pine font-bold">${p.netWt}</span>
+                        <span class="text-earth font-semibold">Batch ${p.batch}</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-pine mt-1.5 leading-snug">${p.name}</h3>
+                    <div class="text-xl font-nav font-bold text-pine mt-1">Rs ${p.price.toLocaleString()}</div>
+                    ${p.allergen ? `<span class="inline-block self-start mt-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-nav font-semibold">Allergen: ${p.allergen}</span>` : ''}
+                    <p class="text-[11px] text-charcoal/70 leading-relaxed mt-2 mb-3 flex-1">${p.uses}</p>
+
+                    <div class="flex flex-col gap-2">
+                        <button onclick="addToCart('${p.id}')" class="w-full py-2.5 rounded-full bg-pine text-cream font-nav text-[11px] font-semibold hover:bg-forest transition-colors">Add to Cart</button>
+                        <button onclick="openProductModal('${p.id}', '${mode}')" class="w-full py-2 rounded-full border border-pine/20 text-pine font-nav text-[11px] font-semibold hover:bg-cream transition-colors">View Full Label &amp; Details</button>
+                    </div>
+                </article>
+            `;
+        }
+        function renderHomeProducts() {
+            document.getElementById('home-products-grid').innerHTML = SITE_CONFIG.products.map(buildProductCard).join('');
+        }
+        function setShopCategory(cat) {
+            activeShopCategory = cat;
+            document.querySelectorAll('.shop-cat-pill').forEach(b => {
+                const act = b.dataset.cat === cat;
+                b.classList.toggle('bg-pine', act); b.classList.toggle('text-cream', act);
+                b.classList.toggle('bg-white', !act); b.classList.toggle('text-charcoal', !act);
+            });
+            renderShopGrid();
+        }
+        function renderShopGrid() {
+            const q = (document.getElementById('shop-search-input')?.value || '').trim().toLowerCase();
+            const sort = document.getElementById('shop-sort-select')?.value || 'featured';
+            let list = SITE_CONFIG.products.filter(p => {
+                const matchCat = activeShopCategory === 'all' || (activeShopCategory === 'wishlist' ? wishlist.has(p.id) : p.category === activeShopCategory);
+                const matchQ = !q || `${p.name} ${p.ingredients} ${p.batch} ${p.uses}`.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+            if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+            if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+            document.getElementById('shop-products-grid').innerHTML = list.length
+                ? list.map(buildProductCard).join('')
+                : `<p class="col-span-full text-center py-12 text-sm text-charcoal/60">No products match your filters.</p>`;
+        }
+
+        function renderBundles() {
+            document.getElementById('bundles-grid').innerHTML = SITE_CONFIG.bundles.map(b => {
+                const total = b.productIds.reduce((s, pid) => s + (SITE_CONFIG.products.find(x => x.id === pid)?.price || 0), 0);
+                return `
+                    <div class="bg-cream/65 rounded-3xl p-6 border border-gold/40 flex flex-col justify-between gap-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="font-nav text-[10px] font-bold uppercase tracking-widest text-earth">Official Value Bundle</span>
+                                <h3 class="font-display text-2xl font-bold text-pine mt-0.5">${b.name}</h3>
+                                <p class="text-xs text-charcoal/75 mt-1">${b.subtitle}</p>
+                            </div>
+                            <div class="font-nav text-2xl font-bold text-pine whitespace-nowrap">Rs ${total.toLocaleString()}</div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            ${b.productIds.map(pid => {
+                                const p = SITE_CONFIG.products.find(x => x.id === pid);
+                                return `<div class="media-frame aspect-[3/4] p-1 bg-white">${imgHtml('pouch_' + p.id, p.pouchFile, p.name)}</div>`;
+                            }).join('')}
+                        </div>
+                        <button onclick="addBundleToCart('${b.id}')" class="w-full py-3 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase tracking-wider hover:bg-forest transition-colors">Add Bundle to Cart — Rs ${total.toLocaleString()}</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setGalleryTab(tab) {
+            activeGalleryTab = tab;
+            document.querySelectorAll('.gal-tab-pill').forEach(b => {
+                const act = b.dataset.gtab === tab;
+                b.classList.toggle('bg-pine', act); b.classList.toggle('text-cream', act);
+                b.classList.toggle('bg-white', !act); b.classList.toggle('text-charcoal', !act);
+            });
+            renderGallery();
+        }
+        function renderGallery() {
+            const grid = document.getElementById('gallery-content-grid');
+            if (activeGalleryTab === 'pouches') {
+                grid.innerHTML = SITE_CONFIG.products.map(p => `
+                    <figure class="card-lift bg-white rounded-3xl p-4 border border-gold/30 flex flex-col gap-3">
+                        <div class="media-frame aspect-[3/4] p-2 cursor-pointer" onclick="openLightbox('pouch_${p.id}', '${p.pouchFile}', '${p.name} — Stand-Up Pouch', '${p.netWt} • Batch ${p.batch} • Rs ${p.price}', '${p.dates} | ${p.ingredients}')">
+                            ${imgHtml('pouch_' + p.id, p.pouchFile, p.name + ' Pouch')}
+                        </div>
+                        <figcaption class="space-y-0.5 text-center">
+                            <h3 class="font-display font-bold text-pine text-base">${p.name}</h3>
+                            <p class="text-[10px] font-nav text-earth">${p.pouchFile}</p>
+                        </figcaption>
+                    </figure>
+                `).join('');
+            } else if (activeGalleryTab === 'labels') {
+                grid.innerHTML = SITE_CONFIG.products.map(p => `
+                    <figure class="card-lift bg-white rounded-3xl p-4 border border-gold/30 flex flex-col gap-3">
+                        <div class="media-frame aspect-[3/4] p-2 cursor-pointer" onclick="openLightbox('label_${p.id}', '${p.labelFile}', '${p.name} — Official Label', '${p.netWt} • Batch ${p.batch} • Rs ${p.price}', '${p.dates} | ${p.ingredients}')">
+                            ${imgHtml('label_' + p.id, p.labelFile, p.name + ' Label')}
+                        </div>
+                        <figcaption class="space-y-0.5 text-center">
+                            <h3 class="font-display font-bold text-pine text-base">${p.name} Label</h3>
+                            <p class="text-[10px] font-nav text-earth">${p.labelFile}</p>
+                        </figcaption>
+                    </figure>
+                `).join('');
+            } else {
+                grid.innerHTML = SITE_CONFIG.editions.map(e => `
+                    <figure class="card-lift bg-white rounded-3xl p-4 border border-gold/30 flex flex-col gap-3">
+                        <div class="media-frame aspect-[16/10] p-2 cursor-pointer" onclick="openLightbox('trio_${e.id}', '${e.file}', '${e.title}', 'Official Trio Collection Photo', '')">
+                            ${imgHtml('trio_' + e.id, e.file, e.title)}
+                        </div>
+                        <figcaption class="space-y-2 text-center">
+                            <h3 class="font-display font-bold text-pine text-sm">${e.title}</h3>
+                            <p class="text-[10px] font-nav text-earth">${e.file}</p>
+                            <button onclick="setActiveEdition('${e.id}'); showToast('Hero Trio updated!')" class="w-full py-1.5 rounded-full text-[10px] font-nav font-semibold ${e.id === SITE_CONFIG.activeTrioId ? 'bg-cream text-pine border border-pine/20' : 'bg-pine text-cream'}">
+                                ${e.id === SITE_CONFIG.activeTrioId ? 'Active on Hero' : 'Set as Hero Trio'}
+                            </button>
+                        </figcaption>
+                    </figure>
+                `).join('');
+            }
+        }
+
+        function renderSocialCommunity() {
+            const list = [
+                { name: 'Shopify Store', handle: 'azqelle12.myshopify.com', url: SITE_CONFIG.shopifyUrl, cta: 'Shop Online' },
+                { name: 'Instagram', handle: SITE_CONFIG.instagramHandle, url: SITE_CONFIG.instagramUrl, cta: 'Follow @mycobite_01' },
+                { name: 'Facebook', handle: 'MycoBite Official Page', url: SITE_CONFIG.facebookUrl, cta: 'Visit Page' },
+                { name: 'TikTok', handle: SITE_CONFIG.tiktokUrl ? 'Official TikTok' : 'Coming Soon', url: SITE_CONFIG.tiktokUrl, cta: SITE_CONFIG.tiktokUrl ? 'Watch Videos' : 'Add Link' }
+            ];
+            document.getElementById('social-community-grid').innerHTML = list.map(s => `
+                <div class="bg-white rounded-3xl p-5 border border-gold/30 flex flex-col justify-between gap-4">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-pine">${s.name}</h3>
+                        <p class="text-xs font-nav text-earth mt-1 truncate">${s.handle}</p>
+                    </div>
+                    ${s.url
+                        ? `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-full bg-pine text-cream font-nav text-[11px] font-semibold text-center hover:bg-forest">${s.cta} &nearr;</a>`
+                        : `<button onclick="openManagerDrawer(); switchMgrTab('store')" class="w-full py-2.5 rounded-full border border-pine/20 text-pine font-nav text-[11px] font-semibold hover:bg-cream">${s.cta}</button>`
+                    }
+                </div>
+            `).join('');
+        }
+
+        function renderRecipes() {
+            document.getElementById('recipes-grid').innerHTML = SITE_CONFIG.recipes.map(r => {
+                const p = SITE_CONFIG.products.find(x => x.id === r.productId);
+                return `
+                    <article class="bg-white rounded-3xl p-6 border border-gold/30 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-[10px] font-nav font-semibold uppercase tracking-wider text-earth">
+                                <span>${p.name} (${p.netWt})</span><span>${r.time}</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-pine">${r.title}</h3>
+                            <p class="text-xs text-charcoal/75">${r.desc}</p>
+                            <div class="bg-alabaster rounded-2xl p-4 space-y-1.5 text-xs">
+                                ${r.ingredients.map(i => `<label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-pine" /><span>${i}</span></label>`).join('')}
+                            </div>
+                        </div>
+                        <button onclick="openProductModal('${p.id}', 'pouch')" class="w-full py-2.5 rounded-full bg-pine text-cream font-nav text-xs font-semibold hover:bg-forest">Shop ${p.name} — Rs ${p.price}</button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderFaqs() {
+            document.getElementById('faq-list').innerHTML = SITE_CONFIG.faqs.map((f, i) => `
+                <div class="bg-white rounded-2xl border border-pine/10 overflow-hidden">
+                    <button onclick="toggleFaq(${i})" class="w-full px-5 py-4 text-left flex justify-between items-center font-nav text-sm font-semibold text-pine">
+                        <span>${f.q}</span><span id="faq-ic-${i}" class="text-xl">+</span>
+                    </button>
+                    <div id="faq-bd-${i}" class="hidden px-5 pb-4 text-sm text-charcoal/80 border-t border-pine/5 pt-3">${f.a}</div>
+                </div>
+            `).join('');
+        }
+        function toggleFaq(i) {
+            const b = document.getElementById(`faq-bd-${i}`);
+            const h = b.classList.contains('hidden');
+            b.classList.toggle('hidden', !h);
+            document.getElementById(`faq-ic-${i}`).textContent = h ? '−' : '+';
+        }
+
+        // ==================== MODALS ====================
+        function openProductModal(id, mode = 'pouch') {
+            const p = SITE_CONFIG.products.find(x => x.id === id);
+            if (!p) return;
+            const slotKey = (mode === 'label' ? 'label_' : 'pouch_') + p.id;
+            const file = mode === 'label' ? p.labelFile : p.pouchFile;
+            document.getElementById('product-modal-content').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <div class="bg-alabaster p-6 flex flex-col gap-3">
+                        <div class="flex bg-white p-1 rounded-full border border-pine/10 text-xs font-nav font-semibold">
+                            <button onclick="openProductModal('${p.id}', 'pouch')" class="flex-1 py-1.5 rounded-full ${mode === 'pouch' ? 'bg-pine text-cream' : 'text-pine'}">Stand-Up Pouch</button>
+                            <button onclick="openProductModal('${p.id}', 'label')" class="flex-1 py-1.5 rounded-full ${mode === 'label' ? 'bg-pine text-cream' : 'text-pine'}">Official Label</button>
+                        </div>
+                        <div class="media-frame aspect-[3/4] p-2 cursor-pointer" onclick="openLightbox('${slotKey}', '${file}', '${p.name}', '${p.netWt} • Batch ${p.batch} • Rs ${p.price}', '${p.dates} | ${p.ingredients}')">
+                            ${imgHtml(slotKey, file, p.name)}
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 flex flex-col gap-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <span class="font-nav text-[10px] font-bold uppercase tracking-widest text-earth">${p.category} &bull; ${p.netWt}</span>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-pine mt-0.5">${p.name}</h2>
+                            </div>
+                            <button onclick="closeProductModal()" class="text-2xl leading-none text-charcoal/50">&times;</button>
+                        </div>
+                        <div class="flex items-center gap-3 font-nav">
+                            <strong class="text-pine text-2xl">Rs ${p.price.toLocaleString()}</strong>
+                            <span class="px-2.5 py-0.5 rounded-full bg-cream text-pine text-xs font-semibold">Batch ${p.batch}</span>
+                        </div>
+                        ${p.allergen ? `<div class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-nav font-semibold">Allergen Notice: ${p.allergen}</div>` : ''}
+                        <div class="text-xs space-y-2 border-y border-pine/10 py-3 my-1">
+                            <p><strong class="text-pine">Ingredients:</strong> ${p.ingredients}</p>
+                            <p><strong class="text-pine">Dates:</strong> ${p.dates}</p>
+                            <p><strong class="text-pine">Storage / Handling:</strong> ${p.storage}</p>
+                            <p><strong class="text-pine">Culinary Uses:</strong> ${p.uses}</p>
+                            ${p.wholesaleNote ? `<p class="text-earth italic pt-1">${p.wholesaleNote}</p>` : ''}
+                        </div>
+                        <button onclick="addToCart('${p.id}'); closeProductModal(); openCartDrawer();" class="w-full py-3 rounded-full bg-pine text-cream font-nav text-xs font-semibold uppercase tracking-wider hover:bg-forest">Add to Cart — Rs ${p.price}</button>
+                        <a href="${SITE_CONFIG.shopifyUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-full border border-pine/25 text-pine font-nav text-xs font-semibold uppercase text-center hover:bg-cream">Buy on Shopify &nearr;</a>
+                    </div>
+                </div>
+            `;
+            const m = document.getElementById('product-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); document.getElementById('product-modal').classList.remove('flex'); }
+
+        function openCompareLabelsModal() {
+            document.getElementById('compare-labels-grid').innerHTML = SITE_CONFIG.products.map(p => `
+                <div class="bg-white rounded-2xl p-3 border border-gold/30 flex flex-col gap-2 text-xs">
+                    <div class="media-frame aspect-[3/4] p-1 cursor-pointer" onclick="openLightbox('label_${p.id}', '${p.labelFile}', '${p.name} Label', '${p.netWt} • Batch ${p.batch}', '${p.ingredients}')">
+                        ${imgHtml('label_' + p.id, p.labelFile, p.name + ' Label')}
+                    </div>
+                    <strong class="font-display text-pine text-sm">${p.name}</strong>
+                    <span class="font-nav text-earth font-semibold">Rs ${p.price} &bull; ${p.netWt} &bull; ${p.batch}</span>
+                    <p class="text-[11px] text-charcoal/75">${p.dates}</p>
+                    <p class="text-[11px] text-charcoal/80">${p.ingredients}</p>
+                </div>
+            `).join('');
+            const m = document.getElementById('compare-labels-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeCompareLabelsModal() { document.getElementById('compare-labels-modal').classList.add('hidden'); document.getElementById('compare-labels-modal').classList.remove('flex'); }
+
+        function openBrandLogoLightbox() {
+            openLightbox('logo', SITE_CONFIG.logoFile, 'MYCOBITE Official Brand Logo', SITE_CONFIG.logoFile, '');
+        }
+        function openLightbox(slotKey, file, caption, sub, meta) {
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-sub').textContent = sub + (file ? ` • ${file}` : '');
+            document.getElementById('lightbox-body').innerHTML = imgHtml(slotKey, file, caption, 'max-h-[62vh] w-auto object-contain rounded-xl');
+            document.getElementById('lightbox-meta').innerHTML = `
+                <span class="flex-1">${meta || 'High-resolution official MycoBite brand asset.'}</span>
+                <button onclick="triggerSingleSlotPicker('${slotKey}')" class="px-3.5 py-1.5 rounded-full bg-pine text-cream text-[11px] font-nav font-semibold">Attach / Replace File</button>
+            `;
+            const m = document.getElementById('lightbox-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); document.getElementById('lightbox-modal').classList.remove('flex'); }
+
+        // ==================== CART & PROMO ====================
+        function addToCart(pid) {
+            const p = SITE_CONFIG.products.find(x => x.id === pid);
+            const ex = cart.find(i => i.id === p.id);
+            if (ex) ex.qty += 1; else cart.push({ id: p.id, name: p.name, netWt: p.netWt, price: p.price, pouchFile: p.pouchFile, qty: 1 });
+            updateCartUI(true);
+            showToast(`Added ${p.name} (${p.netWt}) to cart`);
+        }
+        function addBundleToCart(bid) {
+            const b = SITE_CONFIG.bundles.find(x => x.id === bid);
+            if (!b) return;
+            b.productIds.forEach(pid => addToCart(pid));
+            openCartDrawer();
+        }
+        function updateCartQty(idx, d) {
+            cart[idx].qty += d;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            updateCartUI();
+        }
+        function applyPromoCode() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (code === 'MYCO10') { promoApplied = true; showToast('MYCO10 applied — 10% off!'); }
+            else { promoApplied = false; showToast('Invalid code. Try MYCO10.'); }
+            updateCartUI();
+        }
+        function updateCartUI(bounce = false) {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = count;
+            if (bounce) { badge.classList.remove('badge-bounce'); void badge.offsetWidth; badge.classList.add('badge-bounce'); }
+            document.getElementById('cart-count-subtitle').textContent = `${count} item${count === 1 ? '' : 's'}`;
+            document.getElementById('cart-items-list').innerHTML = cart.length
+                ? cart.map((it, idx) => `
+                    <div class="bg-white rounded-2xl p-3 border border-pine/10 flex items-center gap-3">
+                        <div class="w-12 h-16 media-frame p-0.5 flex-shrink-0">${imgHtml('pouch_' + it.id, it.pouchFile, it.name)}</div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-display text-sm font-bold text-pine truncate">${it.name}</h4>
+                            <p class="text-[10px] font-nav text-earth">${it.netWt} &bull; Rs ${it.price}</p>
+                            <p class="text-xs font-nav font-semibold text-charcoal">Rs ${(it.price * it.qty).toLocaleString()}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-cream text-pine font-bold">-</button>
+                            <span class="text-xs font-nav font-semibold w-4 text-center">${it.qty}</span>
+                            <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-cream text-pine font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('')
+                : `<p class="text-center py-14 text-sm text-charcoal/55">Your cart is empty.</p>`;
+
+            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const disc = promoApplied ? Math.round(sub * 0.1) : 0;
+            document.getElementById('cart-orig-subtotal').textContent = `Rs ${sub.toLocaleString()}`;
+            const dr = document.getElementById('cart-discount-row');
+            if (promoApplied && sub > 0) { dr.classList.remove('hidden'); dr.classList.add('flex'); document.getElementById('cart-discount-text').textContent = `− Rs ${disc.toLocaleString()}`; }
+            else { dr.classList.add('hidden'); dr.classList.remove('flex'); }
+            document.getElementById('cart-total-text').textContent = `Rs ${(sub - disc).toLocaleString()}`;
+        }
+        function openCheckoutModal() {
+            if (!cart.length) { showToast('Add items to your cart first.'); return; }
+            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const disc = promoApplied ? Math.round(sub * 0.1) : 0;
+            document.getElementById('chk-summary-box').innerHTML = `
+                ${cart.map(i => `<div class="flex justify-between"><span>${i.name} (${i.netWt}) &times; ${i.qty}</span><strong>Rs ${(i.price * i.qty).toLocaleString()}</strong></div>`).join('')}
+                ${promoApplied ? `<div class="flex justify-between text-earth"><span>MYCO10 Discount (10%)</span><strong>− Rs ${disc.toLocaleString()}</strong></div>` : ''}
+                <div class="flex justify-between text-sm text-pine font-bold border-t border-pine/15 pt-2"><span>Total</span><span>Rs ${(sub - disc).toLocaleString()}</span></div>
+            `;
+            const m = document.getElementById('checkout-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('flex'); }
+        function copyWhatsAppOrder(fromModal = false) {
+            if (!cart.length) { showToast('Cart is empty.'); return; }
+            const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const disc = promoApplied ? Math.round(sub * 0.1) : 0;
+            const name = fromModal ? document.getElementById('chk-name').value.trim() : '';
+            const phone = fromModal ? document.getElementById('chk-phone').value.trim() : '';
+            const city = fromModal ? document.getElementById('chk-city').value.trim() : 'Mianwali';
+            const addr = fromModal ? document.getElementById('chk-address').value.trim() : '';
+            const txt = `Hi MycoBite!\nNew Order:\n${cart.map(i => `- ${i.name} (${i.netWt}) x ${i.qty} = Rs ${(i.price * i.qty).toLocaleString()}`).join('\n')}${promoApplied ? `\nPromo MYCO10: -Rs ${disc.toLocaleString()}` : ''}\nTotal: Rs ${(sub - disc).toLocaleString()}\nCity: ${city}${name ? `\nName: ${name}` : ''}${phone ? `\nPhone: ${phone}` : ''}${addr ? `\nAddress: ${addr}` : ''}`;
+            copyTextValue(txt, 'Order summary copied for WhatsApp!');
+        }
+
+        // ==================== MANAGER DRAWER ====================
+        function switchMgrTab(tab) {
+            document.querySelectorAll('.mgr-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`mgr-tab-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.mgr-tab').forEach(b => {
+                const act = b.dataset.tab === tab;
+                b.classList.toggle('border-pine', act); b.classList.toggle('text-pine', act);
+                b.classList.toggle('border-transparent', !act); b.classList.toggle('text-charcoal/60', !act);
+            });
+        }
+        function renderManagerControls() {
+            document.getElementById('cfg-shopify').value = SITE_CONFIG.shopifyUrl || '';
+            document.getElementById('cfg-ig').value = SITE_CONFIG.instagramUrl || '';
+            document.getElementById('cfg-fb').value = SITE_CONFIG.facebookUrl || '';
+            document.getElementById('cfg-tt').value = SITE_CONFIG.tiktokUrl || '';
+            document.getElementById('cfg-wa').value = SITE_CONFIG.whatsapp || '';
+            document.getElementById('cfg-email').value = SITE_CONFIG.email || '';
+
+            const slots = [
+                { key: 'logo', label: 'Brand Logo', file: SITE_CONFIG.logoFile },
+                ...SITE_CONFIG.products.map(p => ({ key: 'pouch_' + p.id, label: p.name + ' Pouch', file: p.pouchFile })),
+                ...SITE_CONFIG.products.map(p => ({ key: 'label_' + p.id, label: p.name + ' Label', file: p.labelFile })),
+                ...SITE_CONFIG.editions.map(e => ({ key: 'trio_' + e.id, label: 'Trio: ' + e.short, file: e.file }))
+            ];
+            document.getElementById('mgr-individual-slots').innerHTML = slots.map(s => `
+                <div class="bg-white rounded-xl p-2.5 border border-pine/10 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <strong class="text-pine block truncate text-[11px]">${s.label}</strong>
+                        <span class="text-[10px] text-earth block truncate">${s.file}</span>
+                    </div>
+                    <button onclick="triggerSingleSlotPicker('${s.key}')" class="px-3 py-1.5 rounded-full text-[10px] font-nav font-semibold ${IMAGE_MAP[s.key] ? 'bg-sage/40 text-pine' : 'bg-pine text-cream'}">${IMAGE_MAP[s.key] ? 'Replace' : 'Attach'}</button>
+                </div>
+            `).join('');
+
+            document.getElementById('mgr-price-list').innerHTML = SITE_CONFIG.products.map(p => `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-alabaster border border-pine/10">
+                    <span class="font-semibold text-pine truncate">${p.name}</span>
+                    <input type="number" value="${p.price}" oninput="updatePrice('${p.id}', this.value)" class="w-24 px-2 py-1 rounded-lg bg-white border border-pine/15 text-right" />
+                </div>
+            `).join('');
+        }
+        function updateConfigField(field, val) { SITE_CONFIG[field] = val.trim(); saveConfig(); syncLinks(); renderSocialCommunity(); }
+        function updatePrice(pid, val) {
+            const p = SITE_CONFIG.products.find(x => x.id === pid);
+            if (p) { p.price = Math.max(0, Number(val) || 0); saveConfig(); renderHomeProducts(); renderShopGrid(); renderBundles(); updateCartUI(); }
+        }
+
+        // ==================== UTILITIES ====================
+        function syncLinks() {
+            ['top-shopify-link', 'nav-shopify-btn', 'mob-shopify-link', 'hero-shopify-btn', 'shop-shopify-btn', 'cart-shopify-cta', 'contact-shopify-card'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.href = SITE_CONFIG.shopifyUrl;
+            });
+            document.getElementById('contact-wa-display').textContent = SITE_CONFIG.whatsapp || 'Configure in Manage Images & Store';
+        }
+        function navigateTo(v) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+            const el = document.getElementById(`view-${v}`); if (el) el.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                const act = b.dataset.nav === v;
+                b.classList.toggle('text-pine', act); b.classList.toggle('border-pine', act); b.classList.toggle('border-transparent', !act);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function toggleMobileMenu() {
+            const m = document.getElementById('mobile-menu');
+            const h = m.classList.contains('hidden');
+            m.classList.toggle('hidden', !h);
+            document.getElementById('menu-open').classList.toggle('hidden', h);
+            document.getElementById('menu-close').classList.toggle('hidden', !h);
+        }
+        function openSearchModal() { const m = document.getElementById('search-modal'); m.classList.remove('hidden'); m.classList.add('flex'); document.getElementById('global-search-input').focus(); runGlobalSearch(); }
+        function closeSearchModal() { document.getElementById('search-modal').classList.add('hidden'); document.getElementById('search-modal').classList.remove('flex'); }
+        function runGlobalSearch() {
+            const q = document.getElementById('global-search-input').value.trim().toLowerCase();
+            const prods = SITE_CONFIG.products.filter(p => !q || `${p.name} ${p.ingredients} ${p.batch}`.toLowerCase().includes(q));
+            const recs = SITE_CONFIG.recipes.filter(r => !q || r.title.toLowerCase().includes(q));
+            document.getElementById('global-search-results').innerHTML = `
+                ${prods.map(p => `<button onclick="closeSearchModal(); openProductModal('${p.id}')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-cream flex justify-between"><span class="font-display font-bold text-pine">${p.name}</span><span class="text-xs font-nav text-earth">Rs ${p.price} &bull; ${p.netWt}</span></button>`).join('')}
+                ${recs.map(r => `<button onclick="closeSearchModal(); navigateTo('recipes')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-cream text-xs font-nav font-semibold text-pine block">Recipe: ${r.title}</button>`).join('')}
+            `;
+        }
+        function openPolicyModal(key) {
+            const p = POLICIES[key];
+            document.getElementById('policy-title').textContent = p.title;
+            document.getElementById('policy-body').innerHTML = p.html;
+            const m = document.getElementById('policy-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closePolicyModal() { document.getElementById('policy-modal').classList.add('hidden'); document.getElementById('policy-modal').classList.remove('flex'); }
+        function openCartDrawer() { const c = document.getElementById('cart-drawer-container'); c.classList.remove('hidden'); requestAnimationFrame(() => document.getElementById('cart-drawer').classList.remove('translate-x-full')); }
+        function closeCartDrawer() { document.getElementById('cart-drawer').classList.add('translate-x-full'); setTimeout(() => document.getElementById('cart-drawer-container').classList.add('hidden'), 300); }
+        function openManagerDrawer() { const c = document.getElementById('manager-drawer-container'); c.classList.remove('hidden'); requestAnimationFrame(() => document.getElementById('manager-drawer').classList.remove('-translate-x-full')); }
+        function closeManagerDrawer() { document.getElementById('manager-drawer').classList.add('-translate-x-full'); setTimeout(() => document.getElementById('manager-drawer-container').classList.add('hidden'), 300); }
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const txt = `Hi MycoBite!\nName: ${document.getElementById('inq-name').value}\nContact: ${document.getElementById('inq-contact').value}\nType: ${document.getElementById('inq-type').value}\nMessage: ${document.getElementById('inq-msg').value}`;
+            document.getElementById('inq-preview-text').textContent = txt;
+            document.getElementById('inq-preview-box').classList.remove('hidden');
+            showToast('Inquiry ready! Copy for WhatsApp.');
+        }
+        function handleNewsletterSubmit(e) { e.preventDefault(); showToast('Thank you for subscribing to MycoBite!'); e.target.reset(); }
+        function copyTextValue(text, msg) {
+            const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); showToast(msg); } catch { showToast('Copy failed.'); }
+            document.body.removeChild(ta);
+        }
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('opacity-0'); t.classList.add('opacity-100');
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.classList.remove('opacity-100'); t.classList.add('opacity-0'); }, 2800);
+        }
+        function refreshAll() {
+            syncLinks();
+            renderAllLogoSlots();
+            renderHeroTrio();
+            renderHomeProducts();
+            renderShopGrid();
+            renderBundles();
+            renderGallery();
+            renderSocialCommunity();
+            renderManagerControls();
+            updateCartUI();
+        }
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeProductModal(); closeCompareLabelsModal(); closeLightbox(); closeSearchModal(); closeCheckoutModal(); closePolicyModal(); closeCartDrawer(); closeManagerDrawer();
+            }
+        });
+
+        window.onload = function () {
+            renderRecipes();
+            renderFaqs();
+            refreshAll();
+            dbLoadAllImages();
+        };
+    </script>
+</body>
+</html>
